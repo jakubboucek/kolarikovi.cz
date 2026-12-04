@@ -1,253 +1,253 @@
 html, body {
-	height: 100%;
-	margin: 0;
-	padding: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-	background-color: #dedede;
-	background-image: url("/img/bg.png");
-	background-size: 50%;
+    background-color: #dedede;
+    background-image: url("/img/bg.png");
+    background-size: 50%;
 }
 
 section {
-	display: flex;
-	width: 100%;
-	height: 100vh;
-	height: 100dvh;
-	flex-direction: column;
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    flex-direction: column;
 }
 
 section.koldagroup {
-	justify-content: space-between;
-	align-items: center;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logobox {
-	position: relative;
-	width: 400px;
-	height: 255px;
-	margin-top: 20px;
-	flex-shrink: 0;
+    position: relative;
+    width: 400px;
+    height: 255px;
+    margin-top: 20px;
+    flex-shrink: 0;
 }
 
 @media (max-width: 400px) {
-	.logobox {
-		zoom: 80%
-	}
+    .logobox {
+        zoom: 80%
+    }
 }
 
 .logobox .text {
-	color: #333;
-	display: inline-block;
-	position: absolute;
-	z-index: 100;
+    color: #333;
+    display: inline-block;
+    position: absolute;
+    z-index: 100;
 }
 
 .logobox .name {
-	font-family: 'Roboto Condensed', sans-serif;
-	font-weight: 400;
-	font-size: 3rem;
-	animation: .6s cubic-bezier(0.895, 0.03, 0.685, 0.22) .6s normal running backwards bounce-to, .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s normal running forwards bounce-from;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 400;
+    font-size: 3rem;
+    animation: .6s cubic-bezier(0.895, 0.03, 0.685, 0.22) .6s normal running backwards bounce-to, .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s normal running forwards bounce-from;
 }
 
 .logobox .jiri {
-	top: 20px;
-	left: 20px;
+    top: 20px;
+    left: 20px;
 }
 
 .logobox .denisa {
-	top: 40px;
-	left: 130px;
-	animation-delay: .8s, 1.4s;
+    top: 40px;
+    left: 130px;
+    animation-delay: .8s, 1.4s;
 }
 
 .logobox .child {
-	animation: 1s linear 1.2s normal running both drop-catch;
+    animation: 1s linear 1.2s normal running both drop-catch;
 }
 
 .logobox .lilly {
-	top: 176px;
-	left: 170px;
+    top: 176px;
+    left: 170px;
 }
 
 .logobox .ellen {
-	top: 196px;
-	left: 290px;
-	animation-delay: 1.4s;
+    top: 196px;
+    left: 290px;
+    animation-delay: 1.4s;
 }
 
 .logobox .kolarikovi {
-	font-family: 'Roboto', sans-serif;
-	font-weight: 500;
-	font-size: 4.2rem;
-	animation: .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s normal running both rebound1, .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.4s normal running forwards rebound2, .2s ease-out 1.8s normal running forwards tug1, .4s ease-out 2s normal running forwards tug2;
-	top: 72px;
-	left: 51px;
-	transform-origin: top left;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 4.2rem;
+    animation: .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s normal running both rebound1, .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.4s normal running forwards rebound2, .2s ease-out 1.8s normal running forwards tug1, .4s ease-out 2s normal running forwards tug2;
+    top: 72px;
+    left: 51px;
+    transform-origin: top left;
 }
 
 .logobox .amp {
-	display: inline-block;
-	font-family: 'Roboto', sans-serif;
-	font-weight: 100;
-	font-size: 5.2rem;
-	position: absolute;
-	color: #bbb;
-	z-index: 50;
-	animation: 5s linear 1s both fadein;
+    display: inline-block;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 100;
+    font-size: 5.2rem;
+    position: absolute;
+    color: #bbb;
+    z-index: 50;
+    animation: 5s linear 1s both fadein;
 }
 
 .logobox .amp.first {
-	top: 3px;
-	left: 83px;
+    top: 3px;
+    left: 83px;
 }
 
 .logobox .amp.second {
-	top: 158px;
-	left: 245px;
-	animation-delay: 1.4s;
+    top: 158px;
+    left: 245px;
+    animation-delay: 1.4s;
 }
 
 section.koldagroup .logobox {
-	order: 1;
+    order: 1;
 }
 section.koldagroup p {
-	flex-shrink: 0;
-	order:4;
-	margin: 1em 50px;
-	text-align: center;
-	font-family: 'Roboto Condensed', sans-serif;
-	font-weight: 400;
-	font-size: 1.2rem;
+    flex-shrink: 0;
+    order:4;
+    margin: 1em 50px;
+    text-align: center;
+    font-family: 'Roboto Condensed', sans-serif;
+    font-weight: 400;
+    font-size: 1.2rem;
 }
 section.koldagroup p a {
-	color: #265774;
+    color: #265774;
 }
 section.koldagroup .picture {
-	margin: 0 50px;
-	order:3;
+    margin: 0 50px;
+    order:3;
 }
 @media (max-width: 1000px) {
-	section.koldagroup p {
-		margin: 1em 15px;
-	}
-	section.koldagroup .picture {
-		margin: 0 15px;
-	}
+    section.koldagroup p {
+        margin: 1em 15px;
+    }
+    section.koldagroup .picture {
+        margin: 0 15px;
+    }
 }
 
 section.koldagroup img {
-	display: block;
-	width: auto;
-	height: auto;
-	max-width: 100%;
-	max-height: calc(100vh - 345px);
-	max-height: calc(100dvh - 345px);
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: calc(100vh - 345px);
+    max-height: calc(100dvh - 345px);
 }
 
 @media (max-height: 450px) {
-	section.koldagroup {
-		justify-content: flex-start;
-	}
-	.logobox {
-		zoom:70%
-	}
-	section.koldagroup p {
-		order:2;
-	}
-	section.koldagroup img {
-		max-height: calc(100vh - 282px);
-		max-height: calc(100dvh - 282px);
-	}
+    section.koldagroup {
+        justify-content: flex-start;
+    }
+    .logobox {
+        zoom:70%
+    }
+    section.koldagroup p {
+        order:2;
+    }
+    section.koldagroup img {
+        max-height: calc(100vh - 282px);
+        max-height: calc(100dvh - 282px);
+    }
 }
 
 
 @keyframes bounce-to {
-	0% {
-		transform: translateY(-150px) rotate(-8deg);
-	}
-	100% {
-		transform: translateY(0) rotate(0);
-	}
+    0% {
+        transform: translateY(-150px) rotate(-8deg);
+    }
+    100% {
+        transform: translateY(0) rotate(0);
+    }
 }
 
 @keyframes bounce-from {
-	0% {
-		transform: translateY(0);
-	}
-	100% {
-		transform: translate(4px, -8px) rotate(3deg);
-	}
+    0% {
+        transform: translateY(0);
+    }
+    100% {
+        transform: translate(4px, -8px) rotate(3deg);
+    }
 }
 
 @keyframes drop-catch {
-	0% {
-		transform: translate(4px, -308px) rotate(-8deg);
-		animation-timing-function: cubic-bezier(0.895, 0.03, 0.685, 0.22);
-	}
-	60% {
-		transform: translate(4px, 4px) rotate(3deg);
-		animation-timing-function: ease-out;
-	}
-	75% {
-		transform: translate(4px, -13px) rotate(3deg);
-		animation-timing-function: ease-in-out;
-	}
-	88% {
-		transform: translate(4px, -6px) rotate(3deg);
-		animation-timing-function: ease-in-out;
-	}
-	100% {
-		transform: translate(4px, -8px) rotate(3deg);
-	}
+    0% {
+        transform: translate(4px, -308px) rotate(-8deg);
+        animation-timing-function: cubic-bezier(0.895, 0.03, 0.685, 0.22);
+    }
+    60% {
+        transform: translate(4px, 4px) rotate(3deg);
+        animation-timing-function: ease-out;
+    }
+    75% {
+        transform: translate(4px, -13px) rotate(3deg);
+        animation-timing-function: ease-in-out;
+    }
+    88% {
+        transform: translate(4px, -6px) rotate(3deg);
+        animation-timing-function: ease-in-out;
+    }
+    100% {
+        transform: translate(4px, -8px) rotate(3deg);
+    }
 }
 
 @keyframes rebound1 {
-	100% {
-		transform: rotate(2.2deg);
-	}
+    100% {
+        transform: rotate(2.2deg);
+    }
 }
 
 @keyframes rebound2 {
-	0% {
-		transform: rotate(2.2deg);
-	}
-	100% {
-		transform: rotate(4.4deg);
-	}
+    0% {
+        transform: rotate(2.2deg);
+    }
+    100% {
+        transform: rotate(4.4deg);
+    }
 }
 
 @keyframes tug1 {
-	0% {
-		transform: rotate(4.4deg);
-	}
-	30% {
-		transform: rotate(5.8deg);
-	}
-	100% {
-		transform: rotate(5.5deg);
-	}
+    0% {
+        transform: rotate(4.4deg);
+    }
+    30% {
+        transform: rotate(5.8deg);
+    }
+    100% {
+        transform: rotate(5.5deg);
+    }
 }
 
 @keyframes tug2 {
-	0% {
-		transform: rotate(5.5deg);
-	}
-	30% {
-		transform: rotate(6.9deg);
-	}
-	100% {
-		transform: rotate(6.6deg);
-	}
+    0% {
+        transform: rotate(5.5deg);
+    }
+    30% {
+        transform: rotate(6.9deg);
+    }
+    100% {
+        transform: rotate(6.6deg);
+    }
 }
 
 @keyframes fadein {
-	0% {
-		opacity: 0;
-	}
-	100% {
-		opacity: 1;
-	}
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
 }
 
