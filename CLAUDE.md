@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný vlastní JavaScript), zatím hostovaná na **Firebase Hosting** (projekt `kolarikovi-cz`). Bez build kroku, bez npm, bez testů — soubory v `kolarikovi.cz/` se nasazují tak, jak jsou.
+Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný JavaScript), zatím hostovaná na **Firebase Hosting** (projekt `kolarikovi-cz`). Bez build kroku, bez npm, bez testů — soubory v `kolarikovi.cz/` se nasazují tak, jak jsou.
 
 ## Cíl a plán úprav
 
@@ -14,7 +14,6 @@ Zbývá:
 
 1. HTML/CSS údržba: `lang="cs"`, meta description / `og:*` pro kolarikovi.cz, opravit překlepy `font-wieght`, `@-webkit-keyframes` → `@keyframes`.
 2. Přechod na Cloudflare Workers (statická aktiva), přenést redirect `/modni-doplnky**`, pak odstranit Firebase konfiguraci (`firebase.json`, `.firebaserc`, `.gitignore` položky).
-3. Otevřená otázka: ponechat, nebo odstranit Google Tag Manager (`GTM-TMPG8P2`) — jediný JavaScript na stránce.
 
 ## Struktura a hosting
 
