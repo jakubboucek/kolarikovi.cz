@@ -12,8 +12,7 @@ Zaniklé projekty, už odstraněné z repozitáře: **tak-jim-to-rekni.cz** (dom
 
 Zbývá:
 
-1. HTML/CSS údržba: převést `@-webkit-keyframes` → `@keyframes`.
-2. Přechod na Cloudflare Workers (statická aktiva), přenést redirect `/modni-doplnky**`, pak odstranit Firebase konfiguraci (`firebase.json`, `.firebaserc`, `.gitignore` položky).
+1. Přechod na Cloudflare Workers (statická aktiva), přenést redirect `/modni-doplnky**`, pak odstranit Firebase konfiguraci (`firebase.json`, `.firebaserc`, `.gitignore` položky).
 
 ## Struktura a hosting
 

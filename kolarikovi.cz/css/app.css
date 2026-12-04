@@ -153,7 +153,7 @@ section.koldagroup img {
 }
 
 
-@-webkit-keyframes bounce-to {
+@keyframes bounce-to {
 	0% {
 		transform: translateY(-150px) rotate(-8deg);
 	}
@@ -162,7 +162,7 @@ section.koldagroup img {
 	}
 }
 
-@-webkit-keyframes bounce-from {
+@keyframes bounce-from {
 	0% {
 		transform: translateY(0);
 	}
@@ -171,13 +171,13 @@ section.koldagroup img {
 	}
 }
 
-@-webkit-keyframes rebound1 {
+@keyframes rebound1 {
 	100% {
 		transform: rotate(2.2deg);
 	}
 }
 
-@-webkit-keyframes rebound2 {
+@keyframes rebound2 {
 	0% {
 		transform: rotate(2.2deg);
 	}
@@ -186,7 +186,7 @@ section.koldagroup img {
 	}
 }
 
-@-webkit-keyframes rebound3 {
+@keyframes rebound3 {
 	0% {
 		transform: rotate(4.4deg);
 	}
@@ -195,7 +195,7 @@ section.koldagroup img {
 	}
 }
 
-@-webkit-keyframes fadein {
+@keyframes fadein {
 	0% {
 		opacity: 0;
 	}
