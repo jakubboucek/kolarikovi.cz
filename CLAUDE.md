@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný JavaScript), pro hosting na **Cloudflare Workers** (zatím nenastaven). Bez build kroku, bez npm, bez testů — soubory v `kolarikovi.cz/` se nasazují tak, jak jsou.
+Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný JavaScript), pro hosting na **Cloudflare Workers** (zatím nenastaven). Bez build kroku, bez npm, bez testů — soubory v `public/` se nasazují tak, jak jsou.
 
 ## Cíl a plán úprav
 
@@ -16,7 +16,7 @@ Zbývá:
 
 ## Struktura a hosting
 
-- `kolarikovi.cz/index.html` — celá stránka: animované logo (animace čistě CSS `@keyframes` v `css/app.css`), text a fotka.
+- `public/index.html` — celá stránka: animované logo (animace čistě CSS `@keyframes` v `css/app.css`), text a fotka.
 - Logo: rodiče „Jiří & Denisa“ nahoře (napadají shora), „Kolaříkovi“ uprostřed (dopadem se natáčí), dcery „Lilly & Ellen“ dole (také napadají, propadnou pod své místo a zhoupnou se jako na provazu zavěšeném na příjmení, které se při každém zachycení mírně přikloní — `drop-catch` + `tug1`/`tug2`). Výška `.logobox` určuje rezervu v `max-height` fotky (`100dvh - 345px`, na nízkých displejích `- 282px` při `zoom: 70%`) — při změně výšky loga uprav obě hodnoty i `sizes` u fotky.
 - Fotka: originál `img/kolarikovi.jpg` (1920×984) je fallback v `<img>`; `<source type="image/avif">` nabízí varianty `img/kolarikovi-{640,960,1280,1920}.avif`. Atribut `sizes` kopíruje rozměry z CSS (`max-width` dle okrajů, `max-height` dle výšky okna) — při změně layoutu ho uprav také.
 - AVIF varianty se generují z originálu přes Tinify API (`POST https://api.tinify.com/shrink`, pak na vrácenou `Location` `{"resize":{"method":"scale","width":W},"convert":{"type":"image/avif"}}`). Klíč je v necommitovaném `.tinify-api-key` (Basic auth `api:<klíč>`).
