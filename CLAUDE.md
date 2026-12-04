@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný JavaScript), hostovaná jako Worker se statickými soubory na **Cloudflare Workers** (`wrangler.jsonc`). Bez build kroku, bez npm, bez testů — soubory v `public/` se nasazují tak, jak jsou.
+Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný JavaScript), hostovaná jako Worker se statickými soubory na **Cloudflare Workers**. Bez build kroku, bez npm, bez testů — soubory v `public/` se nasazují tak, jak jsou.
 
 ## Cíl a plán úprav
 
@@ -10,7 +10,7 @@ Projekt je velmi starý (2017, první JS kód autora, první pokus s Firebase). 
 
 Zaniklé projekty, už odstraněné z repozitáře: **tak-jim-to-rekni.cz** (doména expirovala) a **kolarikova.cz** (doména předána jinému správci).
 
-Zbývá: první nasazení na Cloudflare a napojení domény `kolarikovi.cz` (holá doména).
+Zbývá: připojit domény `www.kolarikovi.cz` a `kolarikovi.cz` k Workeru v Cloudflare dashboardu (zóna musí být ve stejném účtu).
 
 ## Struktura a hosting
 
@@ -23,6 +23,6 @@ Zbývá: první nasazení na Cloudflare a napojení domény `kolarikovi.cz` (hol
 
 ## Deploy
 
-- `wrangler.jsonc` — Worker `kolarikovi-cz` bez skriptu, jen statické soubory z `public/`, vlastní doména `www.kolarikovi.cz`, pro neexistující cesty vrací `404.html` se stavem 404.
-- Nasazení ručně: `npx wrangler deploy` (lokální náhled `npx wrangler dev`). Wrangler není v projektu nainstalovaný, `npx` ho stáhne.
-- Automatický deploy není — pushnutí do repozitáře nic nenasazuje.
+- `wrangler.jsonc` — Worker `kolarikovi-cz` bez skriptu, jen statické soubory z `public/`; pro neexistující cesty vrací `404.html` se stavem 404.
+- Nasazení: push do `master` na GitHubu → Cloudflare Workers Builds (Git integrace nastavená v Cloudflare dashboardu) spustí `wrangler deploy`. Lokální náhled: `npx wrangler dev`.
+- Doména se k Workeru připojuje v Cloudflare dashboardu, ne v `wrangler.jsonc` (`routes` záměrně chybí, aby byl jediný zdroj pravdy).
