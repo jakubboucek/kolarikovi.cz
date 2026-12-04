@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný JavaScript), pro hosting na **Cloudflare Workers** (zatím nenastaven). Bez build kroku, bez npm, bez testů — soubory v `public/` se nasazují tak, jak jsou.
+Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný JavaScript), hostovaná jako Worker se statickými soubory na **Cloudflare Workers** (`wrangler.jsonc`). Bez build kroku, bez npm, bez testů — soubory v `public/` se nasazují tak, jak jsou.
 
 ## Cíl a plán úprav
 
@@ -10,9 +10,7 @@ Projekt je velmi starý (2017, první JS kód autora, první pokus s Firebase). 
 
 Zaniklé projekty, už odstraněné z repozitáře: **tak-jim-to-rekni.cz** (doména expirovala) a **kolarikova.cz** (doména předána jinému správci).
 
-Zbývá:
-
-1. Přechod na Cloudflare Workers (statická aktiva).
+Zbývá: první nasazení na Cloudflare a napojení domény `kolarikovi.cz` (holá doména).
 
 ## Struktura a hosting
 
@@ -23,4 +21,6 @@ Zbývá:
 
 ## Deploy
 
-Automatický deploy není — Cloudflare Workers zatím nejsou nastavené. Pushnutí do repozitáře nic nenasazuje.
+- `wrangler.jsonc` — Worker `kolarikovi-cz` bez skriptu, jen statické soubory z `public/`, vlastní doména `www.kolarikovi.cz`.
+- Nasazení ručně: `npx wrangler deploy` (lokální náhled `npx wrangler dev`). Wrangler není v projektu nainstalovaný, `npx` ho stáhne.
+- Automatický deploy není — pushnutí do repozitáře nic nenasazuje.
