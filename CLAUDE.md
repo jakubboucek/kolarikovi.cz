@@ -21,7 +21,6 @@ Zbývá:
 
 - `kolarikovi.cz/index.html` — celá stránka: animované logo „Jiří & Lilly & Denisa Kolaříkovi“ (animace čistě CSS `@keyframes` v `css/app.css`), text a fotka.
 - `firebase.json` / `.firebaserc` — hosting target `kolarikovi-cz` → adresář `kolarikovi.cz/`; redirect `/modni-doplnky**` → Google Doc.
-- `kolarikovi.cz/.well-known/security.txt` je PGP-podepsaný — obsah ručně neupravovat, podpis by přestal platit.
 
 ## Deploy
 
