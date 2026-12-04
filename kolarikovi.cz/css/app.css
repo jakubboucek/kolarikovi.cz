@@ -145,7 +145,7 @@ section.koldagroup img {
 		order:2;
 	}
 	section.koldagroup img {
-		max-height: calc(100vh - 220px);
+		max-height: calc(100vh - 240px);
 	}
 }
 
