@@ -3,7 +3,8 @@
 	"name": "kolarikovi-cz",
 	"compatibility_date": "2026-12-04",
 	"assets": {
-		"directory": "./public"
+		"directory": "./public",
+		"not_found_handling": "404-page"
 	},
 	"routes": [
 		{

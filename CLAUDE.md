@@ -16,11 +16,12 @@ Zbývá: první nasazení na Cloudflare a napojení domény `kolarikovi.cz` (hol
 
 - `public/index.html` — celá stránka: animované logo (animace čistě CSS `@keyframes` v `css/app.css`), text a fotka.
 - Logo: rodiče „Jiří & Denisa“ nahoře (napadají shora), „Kolaříkovi“ uprostřed (dopadem se natáčí), dcery „Lilly & Ellen“ dole (také napadají, propadnou pod své místo a zhoupnou se jako na provazu zavěšeném na příjmení, které se při každém zachycení mírně přikloní — `drop-catch` + `tug1`/`tug2`). Výška `.logobox` určuje rezervu v `max-height` fotky (`100dvh - 345px`, na nízkých displejích `- 282px` při `zoom: 70%`) — při změně výšky loga uprav obě hodnoty i `sizes` u fotky.
+- `public/404.html` + `css/404.css` — stránka 404 ve stejném stylu („Ups!“ spadne, „404“ se natočí, „nenalezeno“ se zachytí na provazu). Je svisle vycentrovaná, proto slova padají z `-100vh` (`drop-far`, `drop-catch-far`), aby pád začínal mimo obrazovku. Cloudflare ji vrací pro neexistující cesty (`not_found_handling: "404-page"`).
 - Fotka: originál `img/kolarikovi.jpg` (1920×984) je fallback v `<img>`; `<source type="image/avif">` nabízí varianty `img/kolarikovi-{640,960,1280,1920}.avif`. Atribut `sizes` kopíruje rozměry z CSS (`max-width` dle okrajů, `max-height` dle výšky okna) — při změně layoutu ho uprav také.
 - AVIF varianty se generují z originálu přes Tinify API (`POST https://api.tinify.com/shrink`, pak na vrácenou `Location` `{"resize":{"method":"scale","width":W},"convert":{"type":"image/avif"}}`). Klíč je v necommitovaném `.tinify-api-key` (Basic auth `api:<klíč>`).
 
 ## Deploy
 
-- `wrangler.jsonc` — Worker `kolarikovi-cz` bez skriptu, jen statické soubory z `public/`, vlastní doména `www.kolarikovi.cz`.
+- `wrangler.jsonc` — Worker `kolarikovi-cz` bez skriptu, jen statické soubory z `public/`, vlastní doména `www.kolarikovi.cz`, pro neexistující cesty vrací `404.html` se stavem 404.
 - Nasazení ručně: `npx wrangler deploy` (lokální náhled `npx wrangler dev`). Wrangler není v projektu nainstalovaný, `npx` ho stáhne.
 - Automatický deploy není — pushnutí do repozitáře nic nenasazuje.
