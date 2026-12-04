@@ -18,15 +18,6 @@
           "type": 302
         }
       ]
-    },
-    {
-      "target": "kolarikova-cz",
-      "public": "kolarikova.cz",
-      "ignore": [
-        "firebase.json",
-        "**/.*",
-        "**/node_modules/**"
-      ]
     }
   ]
 }

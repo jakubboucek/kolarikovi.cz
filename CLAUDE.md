@@ -11,26 +11,25 @@ Projekt je velmi starý (2017, první JS kód autora, první pokus s Firebase). 
 Zaniklé projekty, které z repozitáře zmizí:
 
 - **tak-jim-to-rekni.cz** — projekt zcela zanikl, doména expirovala.
-- **kolarikova.cz** — doména byla předána jinému správci, na tomto hostingu zanikne.
+- **kolarikova.cz** — doména byla předána jinému správci; z repozitáře už odstraněno.
 
 Plán:
 
 1. `kolarikovi.cz/index.html` → jedno statické HTML: sekce `#kolarikovi` viditelná přímo, odstranit sekci `#rekni`, admin lištu (`<nav>`), všechny Firebase SDK skripty, Sentry Raven a celý `js/`; smazat `img/gear.png`, `img/user.png`.
 2. Hlavní fotku (dnes nefunkční odkaz na Firebase Storage) nahradit lokálním souborem v `img/` (fotku dodá autor), optimalizovanou pro web.
 3. HTML/CSS údržba: `lang="cs"`, `og:image` / meta na kolarikovi.cz, opravit překlepy `font-wieght`, `@-webkit-keyframes` → `@keyframes`.
-4. Firebase konfigurace: smazat `database.rules.json` a sekci `database` z `firebase.json`; odstranit target `kolarikova-cz` (`firebase.json`, `.firebaserc`) i adresář `kolarikova.cz/`. Ponechat redirect `/modni-doplnky**`.
+4. Firebase konfigurace: smazat `database.rules.json` a sekci `database` z `firebase.json`. Ponechat redirect `/modni-doplnky**`.
 5. Mimo repozitář (ve Firebase konzoli udělá autor): odpojit domény tak-jim-to-rekni.cz a kolarikova.cz, smazat hosting site `kolarikova-cz`, případně Realtime Database a Storage.
 6. Odejít z Firebase Hostingu (nový hosting zatím neurčen) a následně odstranit Firebase konfiguraci z repozitáře.
 7. Otevřená otázka: ponechat, nebo odstranit Google Tag Manager (`GTM-TMPG8P2`).
 
 ## Struktura a hosting
 
-`firebase.json` definuje dva hosting targety (mapování v `.firebaserc`):
+`firebase.json` definuje hosting target (mapování v `.firebaserc`):
 
 | Target | Adresář | Domény |
 |---|---|---|
 | `kolarikovi-cz` | `kolarikovi.cz/` | www.kolarikovi.cz, (zaniklá) www.tak-jim-to-rekni.cz |
-| `kolarikova-cz` | `kolarikova.cz/` | (zaniká) www.kolarikova.cz — samostatné statické `index.html` |
 
 - Redirect `/modni-doplnky**` → Google Doc je definován v `firebase.json` (target `kolarikovi-cz`).
 - `database.rules.json` jsou pravidla Firebase Realtime Database (`live`, `admins`, `config`, …), kterou používá JS na `kolarikovi.cz`.
