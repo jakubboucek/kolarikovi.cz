@@ -14,15 +14,13 @@ Zbývá:
 
 1. Hlavní fotku (dnes odkaz na Firebase Storage, který s Firebase projektem zanikne) nahradit lokálním souborem v `img/`, optimalizovaným pro web.
 2. HTML/CSS údržba: `lang="cs"`, meta description / `og:*` pro kolarikovi.cz, opravit překlepy `font-wieght`, `@-webkit-keyframes` → `@keyframes`.
-3. Firebase konfigurace: smazat `database.rules.json` a sekci `database` z `firebase.json`.
-4. Přechod na Cloudflare Workers (statická aktiva), přenést redirect `/modni-doplnky**`, pak odstranit Firebase konfiguraci (`firebase.json`, `.firebaserc`, `.gitignore` položky).
-5. Otevřená otázka: ponechat, nebo odstranit Google Tag Manager (`GTM-TMPG8P2`) — jediný JavaScript na stránce.
+3. Přechod na Cloudflare Workers (statická aktiva), přenést redirect `/modni-doplnky**`, pak odstranit Firebase konfiguraci (`firebase.json`, `.firebaserc`, `.gitignore` položky).
+4. Otevřená otázka: ponechat, nebo odstranit Google Tag Manager (`GTM-TMPG8P2`) — jediný JavaScript na stránce.
 
 ## Struktura a hosting
 
 - `kolarikovi.cz/index.html` — celá stránka: animované logo „Jiří & Lilly & Denisa Kolaříkovi“ (animace čistě CSS `@keyframes` v `css/app.css`), text a fotka.
 - `firebase.json` / `.firebaserc` — hosting target `kolarikovi-cz` → adresář `kolarikovi.cz/`; redirect `/modni-doplnky**` → Google Doc.
-- `database.rules.json` — pravidla Firebase Realtime Database, kterou používala zaniklá stránka „Tak jim to řekni!“; dnes nic nepoužívá.
 - `kolarikovi.cz/.well-known/security.txt` je PGP-podepsaný — obsah ručně neupravovat, podpis by přestal platit.
 
 ## Deploy
