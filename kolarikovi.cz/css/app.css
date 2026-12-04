@@ -10,63 +10,11 @@ body {
 	background-size: 50%;
 }
 
-nav {
-	font-size: 0.9rem;
-	font-family: Arial;
-	color:white;
-}
-
-nav.loud {
-	background-color: #555;
-	padding: 3px;
-	text-align: right;
-	position:absolute;
-	width: calc(100vw - 6px);
-}
-
-#login {
-	transition: opacity .5s;
-}
-
-nav.silent #login {
-	padding: 5px;
-	top: 0;
-	right: 0;
-	position: absolute;
-	opacity: 0;
-}
-
-
-nav.silent #login:hover {
-	opacity: .5;
-}
-
-#login>div {
-	display: none;
-}
-
 section {
-	display: none;
+	display: flex;
 	width: 100vw;
 	height: 100vh;
 	flex-direction: column;
-}
-
-section#rekni {
-	align-items: center;
-	justify-content: center;
-	font-family: Oswald, Arial;
-	font-size: 5em;
-	font-weight: 200;
-}
-section#rekni p {
-	margin: 0;
-	padding: 0 15px;
-	text-align: center;
-}
-
-#youtubePlayer {
-	display: none;
 }
 
 section.koldagroup {

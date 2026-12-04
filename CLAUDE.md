@@ -2,58 +2,29 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Osobní web **www.kolarikovi.cz** hostovaný na **Firebase Hosting** (projekt `kolarikovi-cz`). Bez build kroku, bez npm, bez testů — soubory v adresáři webu se nasazují tak, jak jsou.
+Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný vlastní JavaScript), zatím hostovaná na **Firebase Hosting** (projekt `kolarikovi-cz`). Bez build kroku, bez npm, bez testů — soubory v `kolarikovi.cz/` se nasazují tak, jak jsou.
 
 ## Cíl a plán úprav
 
-Projekt je velmi starý (2017, první JS kód autora, první pokus s Firebase). Dynamika, která tehdy dávala smysl, už neplatí. **Cíl: zachovat pouze web Koláříkovi.cz a převést ho na čistě statickou stránku bez JavaScriptové logiky, bez databáze a bez přihlašování.**
+Projekt je velmi starý (2017, první JS kód autora, první pokus s Firebase). **Cíl: zachovat pouze web Koláříkovi.cz jako čistě statickou stránku bez JavaScriptové logiky, bez databáze a bez přihlašování, hostovanou na Cloudflare Workers.** Firebase projekt zanikne celý.
 
-Zaniklé projekty, které z repozitáře zmizí:
+Zaniklé projekty, už odstraněné z repozitáře: **tak-jim-to-rekni.cz** (doména expirovala) a **kolarikova.cz** (doména předána jinému správci).
 
-- **tak-jim-to-rekni.cz** — projekt zcela zanikl, doména expirovala.
-- **kolarikova.cz** — doména byla předána jinému správci; z repozitáře už odstraněno.
+Zbývá:
 
-Plán:
-
-1. `kolarikovi.cz/index.html` → jedno statické HTML: sekce `#kolarikovi` viditelná přímo, odstranit sekci `#rekni`, admin lištu (`<nav>`), všechny Firebase SDK skripty, Sentry Raven a celý `js/`; smazat `img/gear.png`, `img/user.png`.
-2. Hlavní fotku (dnes nefunkční odkaz na Firebase Storage) nahradit lokálním souborem v `img/` (fotku dodá autor), optimalizovanou pro web.
-3. HTML/CSS údržba: `lang="cs"`, `og:image` / meta na kolarikovi.cz, opravit překlepy `font-wieght`, `@-webkit-keyframes` → `@keyframes`.
-4. Firebase konfigurace: smazat `database.rules.json` a sekci `database` z `firebase.json`. Ponechat redirect `/modni-doplnky**`.
-5. Mimo repozitář (ve Firebase konzoli udělá autor): odpojit domény tak-jim-to-rekni.cz a kolarikova.cz, smazat hosting site `kolarikova-cz`, případně Realtime Database a Storage.
-6. Odejít z Firebase Hostingu (nový hosting zatím neurčen) a následně odstranit Firebase konfiguraci z repozitáře.
-7. Otevřená otázka: ponechat, nebo odstranit Google Tag Manager (`GTM-TMPG8P2`).
+1. Hlavní fotku (dnes odkaz na Firebase Storage, který s Firebase projektem zanikne) nahradit lokálním souborem v `img/`, optimalizovaným pro web.
+2. HTML/CSS údržba: `lang="cs"`, meta description / `og:*` pro kolarikovi.cz, opravit překlepy `font-wieght`, `@-webkit-keyframes` → `@keyframes`.
+3. Firebase konfigurace: smazat `database.rules.json` a sekci `database` z `firebase.json`.
+4. Přechod na Cloudflare Workers (statická aktiva), přenést redirect `/modni-doplnky**`, pak odstranit Firebase konfiguraci (`firebase.json`, `.firebaserc`, `.gitignore` položky).
+5. Otevřená otázka: ponechat, nebo odstranit Google Tag Manager (`GTM-TMPG8P2`) — jediný JavaScript na stránce.
 
 ## Struktura a hosting
 
-`firebase.json` definuje hosting target (mapování v `.firebaserc`):
-
-| Target | Adresář | Domény |
-|---|---|---|
-| `kolarikovi-cz` | `kolarikovi.cz/` | www.kolarikovi.cz, (zaniklá) www.tak-jim-to-rekni.cz |
-
-- Redirect `/modni-doplnky**` → Google Doc je definován v `firebase.json` (target `kolarikovi-cz`).
-- `database.rules.json` jsou pravidla Firebase Realtime Database (`live`, `admins`, `config`, …), kterou používá JS na `kolarikovi.cz`.
+- `kolarikovi.cz/index.html` — celá stránka: animované logo „Jiří & Lilly & Denisa Kolaříkovi“ (animace čistě CSS `@keyframes` v `css/app.css`), text a fotka.
+- `firebase.json` / `.firebaserc` — hosting target `kolarikovi-cz` → adresář `kolarikovi.cz/`; redirect `/modni-doplnky**` → Google Doc.
+- `database.rules.json` — pravidla Firebase Realtime Database, kterou používala zaniklá stránka „Tak jim to řekni!“; dnes nic nepoužívá.
 - `kolarikovi.cz/.well-known/security.txt` je PGP-podepsaný — obsah ručně neupravovat, podpis by přestal platit.
 
 ## Deploy
 
-Automatický deploy není — od Firebase Hostingu se odchází, nový hosting zatím není určen. Pushnutí do repozitáře nic nenasazuje.
-
-## `kolarikovi.cz/` — dvě stránky v jednom HTML (současný stav)
-
-`kolarikovi.cz/index.html` obsahuje dvě skryté `<section>` a JS podle hostname zobrazí jednu z nich:
-
-- `#rekni` — „Tak jim to řekni!“ pro www.tak-jim-to-rekni.cz: přehraje YouTube video, jehož ID se čte z Realtime DB (`live/videoId`), po skončení přesměruje na www.kolarikovi.cz (s GA linker parametrem). Přihlášený admin (Google login, ozubené kolečko vpravo nahoře) mohl ID videa měnit.
-- `#kolarikovi` — stránka „Jiří & Lilly & Denisa Kolaříkovi“ (animované logo čistě v CSS, text, fotka) pro všechny ostatní hostname.
-
-Načítání řídí vlastní mini „module loader“:
-
-- `js/init.js` přepíše `app.loadedModules` na objekt s `push(name)` a `registerCallback([names], cb)` — callback se spustí, jakmile byly pushnuty všechny jmenované moduly. Po `html` + `init` zavolá `chooseAppByUrl()` (na `localhost` se místo hostname testuje cesta URL).
-- `js/app.js` po modulu `app` instancuje `app.modules[app.moduleName]`, načte data z DB, auth stav a GUI.
-- Firebase SDK 4.6.2 se načítá z rezervovaných URL hostingu `/__/firebase/...` (fungují jen na Firebase Hosting / emulátoru).
-
-Známé problémy:
-
-- Hlavní fotka je na Firebase Storage, který pro projekt na tarifu Spark vrací **HTTP 402** — na produkci se nezobrazuje.
-- `index.html` stále načítá `cdn.ravenjs.com` (Sentry Raven), přestože kód ho nepoužívá.
-- `og:image` odkazuje na doménu tak-jim-to-rekni.cz.
+Automatický deploy není — od Firebase Hostingu se odchází na Cloudflare Workers. Pushnutí do repozitáře nic nenasazuje.
