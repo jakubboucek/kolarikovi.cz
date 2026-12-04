@@ -4,14 +4,6 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Osobní web **www.kolarikovi.cz** — jedna čistě statická stránka (HTML + CSS, žádný JavaScript), hostovaná jako Worker se statickými soubory na **Cloudflare Workers**. Bez build kroku, bez npm, bez testů — soubory v `public/` se nasazují tak, jak jsou.
 
-## Cíl a plán úprav
-
-Projekt je velmi starý (2017, první JS kód autora, první pokus s Firebase). **Cíl: zachovat pouze web Koláříkovi.cz jako čistě statickou stránku bez JavaScriptové logiky, bez databáze a bez přihlašování, hostovanou na Cloudflare Workers.** Firebase projekt zanikne celý.
-
-Zaniklé projekty, už odstraněné z repozitáře: **tak-jim-to-rekni.cz** (doména expirovala) a **kolarikova.cz** (doména předána jinému správci).
-
-Zbývá: připojit domény `www.kolarikovi.cz` a `kolarikovi.cz` k Workeru v Cloudflare dashboardu (zóna musí být ve stejném účtu).
-
 ## Struktura a hosting
 
 - Odsazení: 4 mezery (ne tabulátory); v HTML jsou `<head>`, `<body>` i `<section>` bez odsazení.
