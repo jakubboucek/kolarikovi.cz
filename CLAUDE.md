@@ -20,7 +20,7 @@ Plán:
 3. HTML/CSS údržba: `lang="cs"`, `og:image` / meta na kolarikovi.cz, opravit překlepy `font-wieght`, `@-webkit-keyframes` → `@keyframes`.
 4. Firebase konfigurace: smazat `database.rules.json` a sekci `database` z `firebase.json`; odstranit target `kolarikova-cz` (`firebase.json`, `.firebaserc`) i adresář `kolarikova.cz/`. Ponechat redirect `/modni-doplnky**`.
 5. Mimo repozitář (ve Firebase konzoli udělá autor): odpojit domény tak-jim-to-rekni.cz a kolarikova.cz, smazat hosting site `kolarikova-cz`, případně Realtime Database a Storage.
-6. Aktualizovat GitHub Actions (`actions/checkout@v3` → aktuální verze).
+6. Odejít z Firebase Hostingu (nový hosting zatím neurčen) a následně odstranit Firebase konfiguraci z repozitáře.
 7. Otevřená otázka: ponechat, nebo odstranit Google Tag Manager (`GTM-TMPG8P2`).
 
 ## Struktura a hosting
@@ -38,9 +38,7 @@ Plán:
 
 ## Deploy
 
-- Push do `master` → GitHub Action `.github/workflows/firebase-hosting-merge.yml` nasadí hosting na live kanál.
-- Pull request → preview kanál (`firebase-hosting-pull-request.yml`).
-- Ručně: `firebase deploy --only hosting` (případně `hosting:kolarikovi-cz`), lokálně `firebase emulators:start --only hosting`.
+Automatický deploy není — od Firebase Hostingu se odchází, nový hosting zatím není určen. Pushnutí do repozitáře nic nenasazuje.
 
 ## `kolarikovi.cz/` — dvě stránky v jednom HTML (současný stav)
 
