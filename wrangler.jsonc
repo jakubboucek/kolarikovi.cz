@@ -1,15 +1,15 @@
 {
-	// Static-only Worker: serves the files in ./public, no Worker script.
-	"name": "kolarikovi-cz",
-	"compatibility_date": "2026-12-04",
-	"assets": {
-		"directory": "./public",
-		"not_found_handling": "404-page"
-	},
-	"routes": [
-		{
-			"pattern": "www.kolarikovi.cz",
-			"custom_domain": true
-		}
-	]
+    // Static-only Worker: serves the files in ./public, no Worker script.
+    "name": "kolarikovi-cz",
+    "compatibility_date": "2026-12-04",
+    "assets": {
+        "directory": "./public",
+        "not_found_handling": "404-page"
+    },
+    "routes": [
+        {
+            "pattern": "www.kolarikovi.cz",
+            "custom_domain": true
+        }
+    ]
 }
