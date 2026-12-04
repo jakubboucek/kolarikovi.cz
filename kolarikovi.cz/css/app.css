@@ -63,7 +63,7 @@ section.koldagroup {
 }
 
 .logobox .child {
-	animation: 1s linear 1.6s normal running both drop-catch;
+	animation: 1s linear 1.2s normal running both drop-catch;
 }
 
 .logobox .lilly {
@@ -74,14 +74,14 @@ section.koldagroup {
 .logobox .ellen {
 	top: 196px;
 	left: 290px;
-	animation-delay: 2s;
+	animation-delay: 1.6s;
 }
 
 .logobox .kolarikovi {
 	font-family: 'Roboto', sans-serif;
 	font-weight: 500;
 	font-size: 4.2rem;
-	animation: .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s normal running both rebound1, .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.4s normal running forwards rebound2, .4s ease-out 2.2s normal running forwards tug1, .4s ease-out 2.6s normal running forwards tug2;
+	animation: .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s normal running both rebound1, .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.4s normal running forwards rebound2, .4s ease-out 1.8s normal running forwards tug1, .4s ease-out 2.2s normal running forwards tug2;
 	top: 72px;
 	left: 51px;
 	transform-origin: top left;
@@ -106,7 +106,7 @@ section.koldagroup {
 .logobox .amp.second {
 	top: 158px;
 	left: 245px;
-	animation-delay: 2s;
+	animation-delay: 1.6s;
 }
 
 section.koldagroup .logobox {
