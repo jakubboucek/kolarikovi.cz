@@ -119,8 +119,6 @@ section.koldagroup .picture {
 	order:3;
 }
 @media (max-width: 1000px) {
-	section.koldagroup .logobox {
-	}
 	section.koldagroup p {
 		margin: 1em 15px;
 	}
