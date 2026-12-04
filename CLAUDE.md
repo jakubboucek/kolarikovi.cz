@@ -12,12 +12,14 @@ Zaniklé projekty, už odstraněné z repozitáře: **tak-jim-to-rekni.cz** (dom
 
 Zbývá:
 
-1. HTML/CSS údržba: `lang="cs"`, meta description / `og:*` pro kolarikovi.cz, opravit překlepy `font-wieght`, `@-webkit-keyframes` → `@keyframes`.
+1. HTML/CSS údržba: `lang="cs"`, opravit překlepy `font-wieght`, `@-webkit-keyframes` → `@keyframes`.
 2. Přechod na Cloudflare Workers (statická aktiva), přenést redirect `/modni-doplnky**`, pak odstranit Firebase konfiguraci (`firebase.json`, `.firebaserc`, `.gitignore` položky).
 
 ## Struktura a hosting
 
 - `kolarikovi.cz/index.html` — celá stránka: animované logo „Jiří & Lilly & Denisa Kolaříkovi“ (animace čistě CSS `@keyframes` v `css/app.css`), text a fotka.
+- Fotka: originál `img/kolarikovi.jpg` (1920×984) je fallback v `<img>`; `<source type="image/avif">` nabízí varianty `img/kolarikovi-{640,960,1280,1920}.avif`. Atribut `sizes` kopíruje rozměry z CSS (`max-width` dle okrajů, `max-height` dle výšky okna) — při změně layoutu ho uprav také.
+- AVIF varianty se generují z originálu přes Tinify API (`POST https://api.tinify.com/shrink`, pak na vrácenou `Location` `{"resize":{"method":"scale","width":W},"convert":{"type":"image/avif"}}`). Klíč je v necommitovaném `.tinify-api-key` (Basic auth `api:<klíč>`).
 - `firebase.json` / `.firebaserc` — hosting target `kolarikovi-cz` → adresář `kolarikovi.cz/`; redirect `/modni-doplnky**` → Google Doc.
 
 ## Deploy
