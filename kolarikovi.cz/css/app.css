@@ -45,7 +45,7 @@ section.koldagroup {
 
 .logobox .name {
 	font-family: 'Roboto Condensed';
-	font-wieght: 400;
+	font-weight: 400;
 	font-size: 3rem;
 	animation: .6s cubic-bezier(0.895, 0.03, 0.685, 0.22) .6s normal running backwards bounce-to, .2s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1.2s normal running forwards bounce-from;
 }
@@ -108,7 +108,7 @@ section.koldagroup p {
 	margin: 1em 50px;
 	text-align: center;
 	font-family: 'Roboto Condensed';
-	font-wieght: 400;
+	font-weight: 400;
 	font-size: 1.2rem;
 }
 section.koldagroup p a {
